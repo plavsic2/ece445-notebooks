@@ -1,6 +1,4 @@
-# Nikola's Retrospective Project Journal
-
-These weekly entries were reconstructed from my recollections. Dates identify the week, not the exact date of every activity.
+# Nikola's Project Journal
 
 ## Week of 8/24
 
