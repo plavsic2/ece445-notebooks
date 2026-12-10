@@ -1,1 +1,1 @@
-# Nikola's Lab Notebook is the other file
+# Nikola's Lab Notebook is the other file titled Nikola Notebook
