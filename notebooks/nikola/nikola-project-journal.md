@@ -124,7 +124,7 @@ Assemble and demonstrate the breadboard system, finalize the PCB design, and beg
 
 ### Record of what was done
 
-We met over the weekend to assemble our breadboard demo and then demonstrated it successfully. At this point, we had sensors and a camera working, and we could receive information on a laptop through a USB-C connection. We completed our teamwork evaluation and finalized the PCB design. We also began creating basic CAD layouts for the robot.
+We met over the weekend to assemble our breadboard demo and then demonstrated it successfully. During camera setup, we found that we had the wrong type of camera: the original camera did not attach correctly, so we replaced it and attached a new camera. By the demonstration, we had sensors and a camera working, and we could receive information on a laptop through a USB-C connection. We completed our teamwork evaluation and finalized the PCB design. We also began creating basic CAD layouts for the robot.
 
 We checked how the working electronics would fit into the planned chassis. We discussed which breadboard connections would need to be carried over to the PCB.
 
@@ -184,13 +184,13 @@ Week of 11/9/2026.
 
 ### Brief statement of objectives for that session
 
-Create the first CAD drafts and begin printing the robot.
+Create the first CAD drafts, check PCB and wiring clearance, and begin printing the robot.
 
 ### Record of what was done
 
-We made substantial progress this week by creating our first CAD drafts and beginning to print the robot. This moved the project from sketches and electronics demonstrations toward a physical assembly.
+We made substantial progress this week by creating our first CAD drafts and beginning to print the robot. This moved the project from sketches and electronics demonstrations toward a physical assembly. When I first started doing detailed CAD work for the design, my dimensions were incorrect, and the PCB did not fit properly inside the chassis. I had also not asked Matia where the wires would connect to the board, so some of the support pillars obstructed the wiring. We needed new drafts to correct the fit and provide clearance around the connections.
 
-We reviewed the initial printed parts for fit and considered where the design would need adjustment. We also discussed how to leave enough space for wiring and access to the electronics.
+We began printing different versions of the axles and weapons to work out the mechanical fit. The initial weapon arrangement left the assembly unsupported in free air, so we also began developing a cassette to hold the weapon up. We reviewed the printed parts and revised the layout to leave room for the PCB, wiring, and access to the electronics.
 
 ## Week of 11/16
 
@@ -200,13 +200,13 @@ Week of 11/16/2026.
 
 ### Brief statement of objectives for that session
 
-Test communication with the PCB, assemble the first robot, and complete the mock demo.
+Solder and troubleshoot the PCB, test communication, assemble the first robot, and complete the mock demo.
 
 ### Record of what was done
 
-By this week, we had fully tested our web app and confirmed that it communicated properly with the PCB. We also had our CAD-designed robot assembled. At the mock demo, we had a first-draft bot, but we knew there were still several ways to improve it. In particular, we wanted to improve the printing materials and revise parts of the 3D design.
+Before the mock demo, we soldered the PCB and worked through the problems that came up during assembly and testing. None of those problems required redesigning or reordering the PCB, and the components we already had on hand worked well for the project. By this week, we had fully tested our web app and confirmed that it communicated properly with the PCB. We also had our CAD-designed robot assembled.
 
-We reviewed which parts needed to be stronger or easier to assemble. We also made a list of design changes to work through over Thanksgiving break.
+We continued trying different printed axles and weapons, cycling through screw sizes and adjusting the 3D design to suit the hardware. One axle that was designed to accept a screw snapped, which meant we had to revise that part and try another version. At the mock demo, we had a first-draft bot, but we knew there were still several ways to improve it, particularly the printing materials and parts of the 3D design. We reviewed which parts needed to be stronger or easier to assemble and made a list of changes to work through over Thanksgiving break.
 
 ## Week of 11/23
 
@@ -216,13 +216,15 @@ Week of 11/23/2026.
 
 ### Brief statement of objectives for that session
 
-Iterate on the printed design over Thanksgiving break and prepare the mock presentation.
+Revise the weapon support, axles, forks, camera mount, and sensor positions over Thanksgiving break, and prepare the mock presentation.
 
 ### Record of what was done
 
-Over Thanksgiving break, Danilo and I went back and forth on the robot design. I created several revised drafts, and Danilo printed them back in Champaign. After a couple of iterations, we had the version of the bot we intended to bring to the final demo. We also prepared our mock presentation during the break.
+Over Thanksgiving break, Danilo and I went back and forth on the robot design. I created several revised drafts, and Danilo printed them back in Champaign. Across the three weeks beginning with our first prints, we went through up to ten printing iterations involving different axles and weapons. We continued adjusting the printed geometry and trying different screw sizes to get the parts to fit together properly.
 
-We compared the revised parts with the earlier design to decide whether the changes improved the assembly. We also organized our presentation around the project goals, completed work, and remaining tasks.
+We developed the weapon-support cassette further and settled on a motor mount built on a flat platform extending from the chassis, with a raised support holding the motor above it. This gave the weapon assembly a supported mounting arrangement. We also elongated the forks, and I redesigned the sensor positions along the chassis. We settled on a camera location that allowed its short cable to reach the connection without requiring a different cable.
+
+After these iterations, we had the version of the bot we intended to bring to the final demo. We compared the revised parts with the earlier design to assess the improvements in assembly. We also prepared our mock presentation during the break and organized it around the project goals, completed work, and remaining tasks.
 
 ## Week of 11/30
 
@@ -236,7 +238,7 @@ Use mock-presentation feedback, finish the robot, and complete the final demo.
 
 ### Record of what was done
 
-We gave our mock presentation on Monday and received useful feedback. We added finishing touches to the robot design, including a screw through the axle to secure the assembly. With those changes complete, we were ready for the final demo, which went very well. We also signed up for the final presentation.
+We gave our mock presentation on Monday and received useful feedback. We settled on the final axle, mounting arrangement, and screw sizes after the earlier rounds of printing and fit adjustments. We added finishing touches to the robot design, including a screw through the axle to secure the assembly. With those changes complete, we were ready for the final demo, which went very well. We also signed up for the final presentation.
 
 We reviewed our presentation in light of the feedback and identified points that needed clearer explanation. We also checked the assembled robot before the final demonstration.
 
