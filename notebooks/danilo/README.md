@@ -1,1 +1,39 @@
-# Danilo's Lab Notebook
+Entry #1 - September 18, 2026
+
+Went through the Fall 2026 ECE 445 Battlebots rules \[1\] and the National Robotics Challenge ant-weight rules \[2\] to nail down our project scope and mass budget for the Design Document. We designed around the 10 ft by 10 ft ECEB atrium arena, a 2 min match time, live 640 by 480 JPEG video at 20 fps or higher, four VL53L1X Time-of-Flight sensors accurate within 50 mm, command latency under 150 ms, and a link-loss cutoff within 500 ms. The weight limit started at under 2 lb (908 g), though we later tightened this to our own 1 lb (453.592 g) challenge. We split the work so I handled the drivetrain, weapon assembly, and load-bearing chassis, Nikola led shared CAD and packaging, and Matia built the custom ESP32-S3 PCB, power electronics, and driver station UI. Our initial idea was a horizontal 90 mm PA-CF disk (60 g) spun by a brushless outrunner underneath, with a rough total mass estimate of 581 g.
+
+Entry #2 - September 22, 2026
+
+Met with Matia and Nikola to check component footprints and sketch out the early mechanical layout before jumping into CAD. I drew the first two-wheel disk-bot concept with the camera on a rear mast, side drive wheels, and the weapon up front. We decided on a two-wheel differential drive with N20 gearmotors instead of four wheels because it saves weight, only needs two H-bridge channels, and leaves much more room inside the chassis.
+
+Entry #3 - October 28, 2026
+
+Read through the RioBotz Combot Tutorial \[3\] and looked at NRC ant-weight bots with Nikola, especially a compact Batmobile-style two-wheel vertical spinner with the weapon tucked between front guards. We decided to scrap the horizontal disk and switch to a vertical two-tooth spinning disk between two front forks, spinning upward on the front edge. In a lightweight 3D-printed class, trying to shatter opponents horizontally is just as likely to wreck our own frame, whereas a vertical spinner with forks lets us scoop the other bot up, break its traction, and flip it upside down while shielding the weapon from side hits.
+
+Entry #4 - November 6, 2026
+
+Finalized the initial drivetrain and weapon sizing for the Individual Progress Report and checked on our first benchtop camera test. We got the first live video stream working from the OV2640 camera on the bench at 26.0 fps, comfortably over our 20 fps target, having chosen the OV2640 over the OV5640 since it was cheaper and gave near-identical results at 640 by 480. I initially sized the drivetrain around 50:1 6 V N20 gearmotors with 38 mm wheels for a 2S battery, though we later swapped to 12 V 1000 rpm D-shaft N20s and 43 by 19 mm rubber wheels when we moved to a 3S battery. For the weapon, we set a 90 mm outer diameter vertical disk with two 6 mm teeth, a 6000 rpm target operating speed for good tooth bite and safe testing, a 0.1 g rim balance target, and 2 mm floor clearance.
+
+Entry #5 - November 13, 2026
+
+Printed and assembled Version 1.0 of the vertical-disk chassis on the enclosed Bambu Lab P1S using white ABS with 4 outer walls and 30% rectilinear infill, switching from PETG to ABS for the chassis since it was on hand, lighter, and tougher than PLA. We also dropped the belt drive and went with direct-coupling the iFlight XING-E Pro 2207 1800 KV FPV drone brushless motor (driven by a Hobbywing Skywalker 20A V2 ESC) to the weapon axle to simplify alignment. Print 1 showed a few issues: the weapon teeth were too small and the front forks were too short to scoop opponents, the wheel screw-clip tolerances were off so we had to temporarily Gorilla Glue them, the perimeter walls were too low to protect the PCB, the battery was hard to reach, and 30% rectilinear infill was heavier and less impact-resistant than triangular infill.
+
+Entry #6 - November 20, 2026
+
+Redesigned the chassis for Version 2.0 and went through two more prints to get it right. Print 2 failed halfway through when the white ABS spool ran out and the printer switched to black PLA, which does not bond well to ABS and is too brittle, so we scrapped it. Print 3 came out clean in black ABS with 4 outer walls and 20% triangular infill, featuring taller walls, longer forks, a solid weapon motor mount, and ToF pockets on the right, right rear, left rear, and left since the front camera covers forward obstacles. I printed the bigger two-tooth vertical spinner and top lid in orange PETG (4 walls, 20% triangular infill) for impact resilience and visual contrast, and finalized the drivetrain with two 12 V 1000 rpm D-shaft N20 gearmotors and 43 by 19 mm rubber wheels. Before the Mock Presentation, we weighed the bot on the old Taylor dial scale at the ECEB Daily Byte Cafe at about 14 oz (around 397 g), well under 1 lb. We also coordinated the final electronics changes: a 3S LiPo (1,140 mAh from three Lava 1S 380 mAh cells), two DRV8874 single H-bridges, a 2SJ652 P-channel MOSFET for the switched motor rail with a 300 ms firmware link-loss timeout on GPIO45, and fixes for earlier PCB bring-up issues like bridged reflow pads, the wrong camera connector, and switching to the ESP32-S3-WROOM-1-N16R2 for 2 MB of PSRAM.
+
+Entry #7 - December 2, 2026
+
+Ran our Final Demo at 9:00 AM through benchtop and closed-containment testing since the Fall 2026 competition was canceled due to low enrollment. Everything passed: total weight was 413.903 g (14.8 oz) on a calibrated scale (39.689 g under our 1 lb limit), the black ABS frame and orange PETG lid and weapon were fully 3D-printed aside from electronics and fasteners, the weapon was securely mounted on the axle, and the PCB ran standalone on the 3S LiPo around 12 V (12.15 V in UI, always under 13 V and well below 16 V) with a clearly visible red power LED and working manual kill switch. On the telemetry side, video stayed above 20 fps continuously in the ECEB atrium and at home (21.8 fps in UI) with only minor Wi-Fi interference noted in the open MNTL lobby, the four ToF sensors stayed within 20 mm accuracy against a ruler (beating the 50 mm target), command latency stayed under 150 ms (18 ms link in UI) with keyboard, on-screen pad, and wired Nintendo controller support, and turning off laptop Wi-Fi instantly halted all motors via the 300 ms timeout on GPIO45.
+
+Entry #8 - December 7, 2026
+
+Gave the Final Presentation at 9:00 AM covering the overview, block diagram, PCB, UI, mechanical design, and our search-and-rescue micro-rover pitch using carbon-fiber polymers and ultra-wide bandgap semiconductors. Afterward, I cross-checked Final Report Section 1.2, Table 3, and Appendix A against the Final Presentation Overview slide so all requirements lined up, and wrote my Final Report sections: 2.1.3 Weapon, 2.1.5 Mechanical, 2.1.6 Driver station, 3.4 Competition Performance, and 5.1, 5.3, and 5.6 in the Conclusion.
+
+Entry #9 - December 8 & 9 & 10, 2026
+
+Worked with Nikola and Matia to wrap up the remaining sections, verification results, cost tables (\$11,250 labor at \$30/h for 50 h each plus \$160.08 actual parts for \$11,410.08 total), and formatting checks on the finalized Team 28 Final Report. Went to awards ceremony and got Honorable Mention award. Finished up this Electronic Lab Notebook and uploaded the build and prototype photos to the GitHub repo for lab checkout on December 10.
+
+References
+
+\[1\] V. Gruev, "Ant-weight, 3D printed Battlebots competition," ECE 445 course materials, Univ. of Illinois Urbana-Champaign, Fall 2026. \[2\] National Robotics Challenge, "Robot combat: Ant weight class rules." Available: https://www.thenrc.org/. Accessed: Sep. 18, 2026. \[3\] M. A. Meggiolaro, "RioBotz combot tutorial," version 2.0, Pontifical Catholic Univ. of Rio de Janeiro, 2009. \[4\] IEEE, "IEEE Code of Ethics," IEEE Policies, sec. 7.8, Jun. 2020. Available: https://www.ieee.org/about/corporate/governance/p7-8.html.
